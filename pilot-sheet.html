@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Léman PlayLab · 1-Page School Pilot Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0b0f17;
+      --ink-2: #475569;
+      --ink-3: #64748b;
+      --border: #e2e8f0;
+      --soft: #f8fafc;
+      --swiss: #e11d48;
+      --accent: #0284c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0f17;
+      color: var(--ink);
+      padding: 28px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f8fafc;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tbtn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: #f8fafc;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .tbtn.primary {
+      background: #f8fafc;
+      color: #0b0f17;
+      border-color: #f8fafc;
+    }
+
+    .tbtn.active {
+      background: rgba(56,189,248,0.2);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+
+    .sheet {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18mm 18mm 16mm;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--swiss);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      max-width: 28ch;
+    }
+
+    .meta-right {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--ink-3);
+      line-height: 1.6;
+      white-space: nowrap;
+    }
+
+    .lead {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--soft);
+    }
+
+    .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .box p, .box li {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .box ul {
+      padding-left: 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .box strong { color: var(--ink); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-3);
+      padding: 7px 8px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink-2);
+      line-height: 1.4;
+    }
+
+    td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .pillar {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .pillar b {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      margin-bottom: 2px;
+    }
+
+    .pillar span {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .foot strong { color: var(--ink); }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet { box-shadow: none; border-radius: 0; width: 210mm; min-height: 297mm; }
+    }
+
+    @media (max-width: 720px) {
+      .sheet { padding: 20px; min-height: auto; }
+      .grid-2, .pillars { grid-template-columns: 1fr; }
+      .head { flex-direction: column; }
+      .meta-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="tbtn" href="./index.html" data-t="back">← Back to Portfolio</a>
+    </div>
+    <div class="toolbar-right">
+      <button type="button" class="tbtn active" data-lang="en">EN</button>
+      <button type="button" class="tbtn" data-lang="fr">FR</button>
+      <button type="button" class="tbtn primary" onclick="window.print()" data-t="print">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="head">
+      <div>
+        <div class="brand"><span class="dot"></span> Léman PlayLab</div>
+        <h1 data-t="h1">Custom Interactive Learning Games for Geneva &amp; Vaud Private Schools</h1>
+      </div>
+      <div class="meta-right">
+        GENEVA, SWITZERLAND<br />
+        NASA SPACE APPS 2026<br />
+        NATIONAL WINNER (CH)
+      </div>
+    </header>
+
+    <p class="lead" data-t="lead">
+      Times are changing fast: AI is reshaping learning, students have endless information at their fingertips, and schools need tools built for this new era. We create the games we would have loved to have had as kids to study: lightweight, curriculum-accurate browser worlds custom-adapted to your syllabus, with zero student logins and full hosting and maintenance handled by our team.
+    </p>
+
+    <div>
+      <div class="label" data-t="tbl_lbl">Playable Prototype Suite (5 Core Subjects · Ages 6–16)</div>
+      <table>
+        <thead>
+          <tr>
+            <th data-t="th1">Prototype</th>
+            <th data-t="th2">Subject &amp; Ages</th>
+            <th data-t="th3">Core Learning Mechanics</th>
+            <th data-t="th4">Curriculum Fit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Circuit Chaos</td>
+            <td data-t="r1_s">Physics · 7–11</td>
+            <td data-t="r1_m">Real DC nodal physics engine, 30 stages, short-circuit breakers, IEC 60617 schematics, Misconception Radar, EN/FR/PT audio.</td>
+            <td>IB PYP · PER · UK KS2 · Cambridge 0097</td>
+          </tr>
+          <tr>
+            <td>LinguaTown</td>
+            <td data-t="r2_s">Languages · 6–12</td>
+            <td data-t="r2_m">3D Swiss village with everyday French/English errands, gentle in-character recasting, tablet tap mode &amp; live AI voice grading.</td>
+            <td>FLE · DELF Prim · IB PYP · UK MFL</td>
+          </tr>
+          <tr>
+            <td>Astro Hop Home</td>
+            <td data-t="r3_s">Math · 7–11</td>
+            <td data-t="r3_m">3D space-island practice for fractions, decimals, and percentages with built-in Teacher Settings &amp; topic locking.</td>
+            <td>IB PYP · UK KS2 · PER</td>
+          </tr>
+          <tr>
+            <td>Cell Voyager</td>
+            <td data-t="r4_s">Biology · 11–14</td>
+            <td data-t="r4_m">3D WebGL microscope nanobot exploring animal/plant organelles, specialised cells, and cell-to-organism hierarchy.</td>
+            <td>IB MYP · UK KS3 · PER</td>
+          </tr>
+          <tr>
+            <td>Beaker Rush</td>
+            <td data-t="r5_s">Chemistry · 11–16</td>
+            <td data-t="r5_m">Swiss alpine village lab covering ionic/covalent bonding, pH, equation balancing, and reaction rates (Core &amp; Extended).</td>
+            <td>IB MYP · IGCSE</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar"><b>0 Logins</b><span data-t="p1">No student accounts or personal data tracking (Swiss nFADP / GDPR)</span></div>
+      <div class="pillar"><b>Browser-First</b><span data-t="p2">Instant launch on iPad &amp; laptop via ManageBac, Toddle, or Classroom</span></div>
+      <div class="pillar"><b>Bespoke Fit</b><span data-t="p3">Adapted to your teachers' exact units without oversimplifying science</span></div>
+      <div class="pillar"><b>We Maintain</b><span data-t="p4">Zero IT burden. Hosted, updated, and supported by Léman PlayLab</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <div class="label" data-t="b1_lbl">Founding School Pilot (Zero-Setup)</div>
+        <ul>
+          <li data-t="b1_1"><strong>Scope:</strong> 1–2 classes testing an existing prototype or a unit adapted to your current syllabus (6–8 weeks).</li>
+          <li data-t="b1_2"><strong>IT &amp; Privacy:</strong> Zero installation, zero student emails, instant shareable link.</li>
+          <li data-t="b1_3"><strong>Goal:</strong> Gather teacher &amp; student feedback before moving to an annual school license or bespoke module contract.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <div class="label" data-t="b2_lbl">Founding Team (Geneva)</div>
+        <ul>
+          <li data-t="b2_1"><strong>João (Tech &amp; Game Engineering):</strong> Data Science &amp; Business Analytics; experience at Toyota and Bobst; international background across 4 countries.</li>
+          <li data-t="b2_2"><strong>Thea (Medical Science &amp; Biotech):</strong> Final-year medical student pivoting into biotech; ensures biological rigor &amp; healthy, evidence-minded gamification.</li>
+          <li data-t="b2_3"><strong>Origin:</strong> National Winners, NASA Space Apps Challenge 2026 (representing Switzerland).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div><strong data-t="cta">Next Step:</strong> <span data-t="cta_d">Book a 15-minute live iPad walkthrough on your campus.</span></div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px;">hello@lemanplaylab.ch · Geneva, CH</div>
+    </footer>
+  </main>
+
+  <script>
+    const T = {
+      en: {
+        back: '← Back to Portfolio',
+        print: 'Print / Save PDF',
+        h1: 'Custom Interactive Learning Games for Geneva & Vaud Private Schools',
+        lead: "Times are changing fast: AI is reshaping learning, students have endless information at their fingertips, and schools need tools built for this new era. We create the games we would have loved to have had as kids to study: lightweight, curriculum-accurate browser worlds custom-adapted to your syllabus, with zero student logins and full hosting and maintenance handled by our team.",
+        tbl_lbl: 'Playable Prototype Suite (5 Core Subjects · Ages 6–16)',
+        th1: 'Prototype', th2: 'Subject & Ages', th3: 'Core Learning Mechanics', th4: 'Curriculum Fit',
+        r1_s: 'Physics · 7–11', r1_m: 'Real DC nodal physics engine, 30 stages, short-circuit breakers, IEC 60617 schematics, Misconception Radar, EN/FR/PT audio.',
+        r2_s: 'Languages · 6–12', r2_m: '3D Swiss village with everyday French/English errands, gentle in-character recasting, tablet tap mode & live AI voice grading.',
+        r3_s: 'Math · 7–11', r3_m: '3D space-island practice for fractions, decimals, and percentages with built-in Teacher Settings & topic locking.',
+        r4_s: 'Biology · 11–14', r4_m: '3D WebGL microscope nanobot exploring animal/plant organelles, specialised cells, and cell-to-organism hierarchy.',
+        r5_s: 'Chemistry · 11–16', r5_m: 'Swiss alpine village lab covering ionic/covalent bonding, pH, equation balancing, and reaction rates (Core & Extended).',
+        p1: 'No student accounts or personal data tracking (Swiss nFADP / GDPR)',
+        p2: 'Instant launch on iPad & laptop via ManageBac, Toddle, or Classroom',
+        p3: "Adapted to your teachers' exact units without oversimplifying science",
+        p4: 'Zero IT burden. Hosted, updated, and supported by Léman PlayLab',
+        b1_lbl: 'Founding School Pilot (Zero-Setup)',
+        b1_1: '<strong>Scope:</strong> 1–2 classes testing an existing prototype or a unit adapted to your current syllabus (6–8 weeks).',
+        b1_2: '<strong>IT &amp; Privacy:</strong> Zero installation, zero student emails, instant shareable link.',
+        b1_3: '<strong>Goal:</strong> Gather teacher &amp; student feedback before moving to an annual school license or bespoke module contract.',
+        b2_lbl: 'Founding Team (Geneva)',
+        b2_1: '<strong>João (Tech &amp; Game Engineering):</strong> Data Science &amp; Business Analytics; experience at Toyota and Bobst; international background across 4 countries.',
+        b2_2: '<strong>Thea (Medical Science &amp; Biotech):</strong> Final-year medical student pivoting into biotech; ensures biological rigor &amp; healthy, evidence-minded gamification.',
+        b2_3: '<strong>Origin:</strong> National Winners, NASA Space Apps Challenge 2026 (representing Switzerland).',
+        cta: 'Next Step:',
+        cta_d: 'Book a 15-minute live iPad walkthrough on your campus.'
+      },
+      fr: {
+        back: '← Retour au Portfolio',
+        print: 'Imprimer / Sauver PDF',
+        h1: 'Jeux Pédagogiques Sur Mesure pour Écoles Privées de Genève & Vaud',
+        lead: 'Les temps changent vite : l’IA transforme l’apprentissage, les élèves ont un accès infini à l’information, et les écoles doivent y être préparées. Nous créons les jeux que nous aurions adoré avoir enfants pour étudier : des mondes web légers et fidèles à votre programme, sans compte élève, entièrement hébergés et maintenus par notre équipe.',
+        tbl_lbl: 'Suite de Prototypes Jouables (5 Disciplines · 6–16 ans)',
+        th1: 'Prototype', th2: 'Discipline & Âge', th3: 'Mécaniques d’apprentissage', th4: 'Programmes',
+        r1_s: 'Physique · 7–11 ans', r1_m: 'Véritable moteur physique de circuits CC, 30 niveaux, courts-circuits, schémas IEC 60617, radar d’idées reçues, audio FR/EN/PT.',
+        r2_s: 'Langues · 6–12 ans', r2_m: 'Village suisse 3D : missions en français/anglais, reformulation bienveillante, mode tactile iPad et évaluation vocale IA.',
+        r3_s: 'Maths · 7–11 ans', r3_m: 'Aventure spatiale 3D pour fractions, décimaux et pourcentages avec réglages enseignant et sélection de chapitres.',
+        r4_s: 'Biologie · 11–14 ans', r4_m: 'Microscope 3D WebGL : organites animaux/végétaux, cellules spécialisées et organisation cellule → organisme.',
+        r5_s: 'Chimie · 11–16 ans', r5_m: 'Village alpin suisse : liaisons ioniques/covalentes, pH, équilibrage d’équations et cinétique (niveaux Core & Extended).',
+        p1: 'Aucun compte élève ni collecte de données personnelles (nLPD / RGPD)',
+        p2: 'Lancement instantané sur iPad & ordinateur via ManageBac, Toddle ou Classroom',
+        p3: 'Adapté exactement aux séquences de vos enseignants sans simplifier à l’excès',
+        p4: 'Zéro charge IT : hébergé, mis à jour et maintenu par Léman PlayLab',
+        b1_lbl: 'Pilote École Partenaire (Sans Installation)',
+        b1_1: '<strong>Périmètre :</strong> 1 à 2 classes testant un prototype existant ou une séquence adaptée à votre programme (6–8 semaines).',
+        b1_2: '<strong>IT &amp; Confidentialité :</strong> Aucune installation, aucun email élève, simple lien partageable.',
+        b1_3: '<strong>Objectif :</strong> Recueillir les retours enseignants/élèves avant licence annuelle ou création de modules sur mesure.',
+        b2_lbl: 'Équipe Fondatrice (Genève)',
+        b2_1: '<strong>João (Tech &amp; Ingénierie Ludique) :</strong> Data Science &amp; Business Analytics ; expériences chez Toyota et Bobst ; parcours international dans 4 pays.',
+        b2_2: '<strong>Thea (Sciences Médicales &amp; Biotech) :</strong> Étudiante en dernière année de médecine en transition vers la biotech ; rigueur scientifique et gamification saine.',
+        b2_3: '<strong>Origine :</strong> Lauréats Nationaux, NASA Space Apps Challenge 2026 (représentant la Suisse).',
+        cta: 'Prochaine étape :',
+        cta_d: 'Réserver une démonstration live de 15 minutes sur iPad dans votre école.'
+      }
+    };
+
+    document.querySelectorAll('[data-lang]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const lang = b.dataset.lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-lang]').forEach((x) => x.classList.toggle('active', x === b));
+        document.querySelectorAll('[data-t]').forEach((el) => {
+          const k = el.dataset.t;
+          if (T[lang][k]) el.innerHTML = T[lang][k];
+        });
+      });
+    });
+  </script>
+</body>
+</html>

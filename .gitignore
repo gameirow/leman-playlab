@@ -1,0 +1,6 @@
+serve.py
+Start_Portfolio.bat
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

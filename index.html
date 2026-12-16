@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Léman PlayLab · Swiss Alpine EdTech Portfolio</title>
+  <meta name="description" content="Five interactive browser games across Lake Léman and the Swiss Alps, adapted and maintained for Geneva and Vaud private schools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-Bleed 3D Swiss Alps & Lake Léman World -->
+  <canvas id="worldCanvas" aria-label="Interactive 3D Swiss Alps and Lake Léman portfolio"></canvas>
+
+  <!-- Floating 3D-Projected Mountain Labels -->
+  <div class="pin-layer" id="pinLayer"></div>
+
+  <!-- Top Minimal Chrome -->
+  <header class="hud-top">
+    <button type="button" class="brand-pill" id="homeBtn">
+      <span>lemanplaylab</span><span class="dot">.</span><span>ch</span>
+    </button>
+
+    <div class="top-right">
+      <div class="lang-pill" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="fr">FR</button>
+      </div>
+
+      <button type="button" class="pill-btn icon-pill" id="nightBtn" aria-label="Toggle alpine twilight">
+        <svg id="nightSvg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <a class="pill-btn" href="./pilot-sheet.html" target="_blank" rel="noopener" data-i18n="top_brief">1-Page Brief ↗</a>
+    </div>
+  </header>
+
+  <!-- Opening Overview Headline (clean mingshendu.com pairing) -->
+  <section class="hero-overlay" id="heroOverlay">
+    <h1 class="hero-title" id="heroTitle">This is Léman PlayLab's<br />portfolio<span class="accent-dot">.</span></h1>
+    <p class="hero-tagline" data-i18n="hero_tagline">Hard subjects, built to play.</p>
+  </section>
+
+  <!-- Explore / Map Helper Banner -->
+  <div class="explore-banner" id="modeBanner" hidden></div>
+
+  <!-- Right-Edge Stop Ticks -->
+  <nav class="tick-rail" id="tickRail" aria-label="Mountain stops"></nav>
+
+  <!-- Active Mountain Story / Game Card -->
+  <aside class="card-slot left hidden-card" id="cardSlot" aria-live="polite"></aside>
+
+  <!-- Bottom Edge Dock -->
+  <footer class="hud-bottom">
+    <div class="bottom-left">
+      <button type="button" class="pill-btn icon-pill" id="prevBtn" aria-label="Previous peak">←</button>
+      <button type="button" class="pill-btn icon-pill" id="nextBtn" aria-label="Next peak">→</button>
+      <span class="tour-hint" id="tourHint" data-i18n="tour_hint">Scroll or click a peak</span>
+    </div>
+
+    <div class="dock-seg" role="group" aria-label="View modes">
+      <button type="button" id="btnMap" data-i18n="dock_map">Alpine Map</button>
+      <button type="button" id="btnExplore" data-i18n="dock_explore">Free Fly</button>
+      <button type="button" id="btnReel" data-i18n="dock_reel">64s Reel</button>
+    </div>
+
+    <div class="bottom-right">
+      <button type="button" class="pill-btn solid" id="btnContactJump" data-i18n="dock_contact">Vision &amp; Us</button>
+    </div>
+  </footer>
+
+  <!-- Live Playable Game Fullscreen Modal -->
+  <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-bar">
+      <div class="modal-left">
+        <span class="modal-dot" id="gmDot"></span>
+        <span class="modal-title" id="gmTitle">PROTOTYPE</span>
+      </div>
+      <div class="modal-right">
+        <button type="button" class="m-btn" id="gmRestart" data-i18n="m_restart">Restart ↻</button>
+        <a class="m-btn" id="gmNewTab" href="#" target="_blank" rel="noopener" data-i18n="m_tab">New Tab ↗</a>
+        <button type="button" class="m-btn solid" id="gmClose" data-i18n="m_close">Back to Alps (Esc)</button>
+      </div>
+    </div>
+    <div class="modal-stage">
+      <iframe id="gmFrame" title="Live Playable Prototype" allow="autoplay; microphone; fullscreen"></iframe>
+    </div>
+  </div>
+
+  <!-- 64-Second Gameplay Reel Modal -->
+  <div class="modal" id="reelModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-bar">
+      <div class="modal-left">
+        <span class="modal-dot live"></span>
+        <span class="modal-title" data-i18n="reel_bar">LIVE GAMEPLAY REEL · 64 SEC · LINGUATOWN &amp; CIRCUIT CHAOS</span>
+      </div>
+      <div class="modal-right">
+        <button type="button" class="m-btn solid" id="reelClose" data-i18n="m_close">Back to Alps (Esc)</button>
+      </div>
+    </div>
+    <div class="modal-stage">
+      <video id="reelVideo" src="./media/showcase.mp4" controls playsinline preload="none" poster="./media/thumb-linguatown.jpg"></video>
+    </div>
+  </div>
+
+  <!-- Spacious Basecamp / About Us Page Modal -->
+  <div class="sheet-modal" id="basecampModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="sheet-wrap" id="basecampSheet"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="./world.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

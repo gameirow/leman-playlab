@@ -438,51 +438,147 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     }
   }
 
-  // ---------- Sculpted Multi-Ridge Alpine Peaks Rising Directly From the Green Valley ----------
+  // ---------- Procedurally Sculpted Varied Alpine Mountain Builder (No Repetitive Cones!) ----------
+  function makeSculptedPeak(opts) {
+    const radSegs = 28;
+    const hSegs = 14;
+    const baseR = opts.radius || 7.5;
+    const height = opts.height || 10.5;
+    const ridges = opts.ridges || 5;
+    const seed = opts.seed || 1.0;
+    const leanX = opts.leanX || 0;
+    const leanZ = opts.leanZ || 0;
+    const flatTop = opts.flatTop || 0; // 0 = sharp Matterhorn summit, >0 = alpine ridge/plateau
+    const snowLine = opts.snowLine ?? 0.56;
+    const rockHex = opts.rockColor || 0x6f7b8e;
+    const rockDarkHex = opts.rockDark || 0x515c70;
+    const grassHex = opts.grassColor || 0x4b8a53;
+    const snowHex = opts.snowColor || 0xedf2f7;
+
+    const geom = new THREE.BufferGeometry();
+    const verts = [];
+    const cols = [];
+    const indices = [];
+
+    const cGrass = new THREE.Color(grassHex);
+    const cRock = new THREE.Color(rockHex);
+    const cRockDark = new THREE.Color(rockDarkHex);
+    const cSnow = new THREE.Color(snowHex);
+    const tmp = new THREE.Color();
+
+    for (let iy = 0; iy <= hSegs; iy++) {
+      const t = iy / hSegs; // 0 = base, 1 = summit
+      const easeH = Math.pow(t, opts.slopePow || 1.05);
+      const y = easeH * height;
+      const baseShrink = flatTop > 0
+        ? (1 - t) * (1 - flatTop) + flatTop * Math.cos(t * Math.PI * 0.5)
+        : Math.pow(1 - t, opts.taper || 0.88);
+
+      for (let ix = 0; ix <= radSegs; ix++) {
+        const u = ix / radSegs;
+        const ang = u * Math.PI * 2;
+
+        // Sharp alpine arête ridges + organic crag noise
+        const ridgeWave = Math.abs(Math.cos(ang * ridges * 0.5 + seed));
+        const subRidge = Math.sin(ang * (ridges + 2) + seed * 2.3) * 0.5 + 0.5;
+        const crag = vnoise(Math.cos(ang) * 2.2 + seed * 3.1 + t * 2.8, Math.sin(ang) * 2.2 - seed * 1.9 + t * 2.8);
+        const ridgeBoost = (0.72 + ridgeWave * 0.34 + subRidge * 0.14) * (0.86 + crag * 0.28);
+
+        const r = baseR * baseShrink * ridgeBoost * (1 - t * 0.04);
+        const lx = leanX * Math.pow(t, 1.5);
+        const lz = leanZ * Math.pow(t, 1.5);
+        const vx = Math.cos(ang) * r + lx;
+        const vz = Math.sin(ang) * r + lz;
+        const vy = y + (t > 0.1 && t < 0.96 ? (crag - 0.5) * 0.65 * (1 - t * 0.3) : 0);
+        verts.push(vx, vy, vz);
+
+        // Organic elevation + ridge-crevice coloring (grass -> layered granite -> windswept snow)
+        const snowThresh = snowLine + (crag - 0.5) * 0.16 - ridgeWave * 0.08;
+        if (t < 0.24) {
+          tmp.copy(cGrass).lerp(cRock, Math.max(0, (t - 0.12) / 0.12));
+        } else if (t < snowThresh) {
+          tmp.copy(cRockDark).lerp(cRock, 0.35 + ridgeWave * 0.65);
+        } else {
+          const sf = Math.min(1, (t - snowThresh) / 0.12);
+          tmp.copy(cRock).lerp(cSnow, sf);
+        }
+        cols.push(tmp.r, tmp.g, tmp.b);
+      }
+    }
+
+    const row = radSegs + 1;
+    for (let iy = 0; iy < hSegs; iy++) {
+      for (let ix = 0; ix < radSegs; ix++) {
+        const a = iy * row + ix;
+        const b = a + 1;
+        const c = a + row;
+        const d = c + 1;
+        indices.push(a, c, b);
+        indices.push(b, c, d);
+      }
+    }
+
+    geom.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    geom.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+    geom.setIndex(indices);
+    geom.computeVertexNormals();
+
+    const mat = new THREE.MeshToonMaterial({
+      vertexColors: true,
+      gradientMap: toonMap,
+      flatShading: true,
+    });
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    return mesh;
+  }
+
+  // Sculpted natural rocky terrace + varied mountain formations for each stop
   function buildMountainPeak(cfg) {
     const g = new THREE.Group();
     const baseY = valleyHeight(cfg.pos[0], cfg.pos[1]);
-    g.position.set(cfg.pos[0], baseY - 0.25, cfg.pos[1]);
+    g.position.set(cfg.pos[0], baseY - 0.45, cfg.pos[1]);
 
-    // Natural lush green knoll + stepped alpine rock terrace
-    addOutlined(g, new THREE.CylinderGeometry(cfg.topR * 1.32, cfg.topR * 1.65, 1.3, 9), toonMat(cfg.meadowColor || 0x529c5f), { pos: [0, 0.55, 0] });
-    addOutlined(g, new THREE.CylinderGeometry(cfg.topR, cfg.topR * 1.24, cfg.rockH, 8), toonMat(cfg.rockColor || 0x808b9d), { pos: [0, 1.2 + cfg.rockH * 0.5, 0] });
+    // Organic sculpted stone/meadow terrace pad (varies per mountain instead of identical cylinders)
+    const pad = makeSculptedPeak({
+      radius: cfg.topR * 1.48,
+      height: cfg.rockH + 1.0,
+      ridges: cfg.padRidges || 6,
+      seed: cfg.seed * 1.7,
+      flatTop: 0.72,
+      taper: 0.35,
+      snowLine: 1.5, // no snow on the low building terrace
+      rockColor: cfg.rockColor || 0x7c8696,
+      rockDark: 0x5b6578,
+      grassColor: cfg.meadowColor || 0x4c8e54,
+    });
+    g.add(pad);
 
-    // Sculpted dramatic main alpine peak behind the terrace
-    const pH = cfg.peakH || 9.2;
-    const pR = cfg.peakR || 4.8;
-    const mainPeak = new THREE.Group();
-    mainPeak.position.set(cfg.peakOffset[0], 0.4, cfg.peakOffset[1]);
-    addOutlined(mainPeak, new THREE.ConeGeometry(pR, pH, 7), toonMat(0x727e94), { pos: [0, pH * 0.5, 0], threshold: 20 });
-    addOutlined(mainPeak, new THREE.ConeGeometry(pR * 0.52, pH * 0.48, 7), snowMat, { pos: [0, pH * 0.77, 0], threshold: 20 });
-    g.add(mainPeak);
+    // Build custom cluster of distinct alpine peaks behind the terrace
+    (cfg.peaks || []).forEach((pk) => {
+      const m = makeSculptedPeak(pk);
+      m.position.set(pk.offset[0], pk.offset[1] || 0, pk.offset[2]);
+      g.add(m);
+    });
 
-    // Secondary alpine crag + third shoulder for natural Matterhorn/Alps silhouette
-    if (cfg.cragOffset) {
-      const cH = pH * 0.68;
-      const crag = new THREE.Group();
-      crag.position.set(cfg.cragOffset[0], 0.2, cfg.cragOffset[1]);
-      addOutlined(crag, new THREE.ConeGeometry(pR * 0.72, cH, 6), toonMat(0x8390a6), { pos: [0, cH * 0.5, 0], threshold: 20 });
-      addOutlined(crag, new THREE.ConeGeometry(pR * 0.36, cH * 0.45, 6), snowMat, { pos: [0, cH * 0.78, 0], threshold: 20 });
-      g.add(crag);
-    }
-
-    // Pine trees framing the peak base
-    for (let i = 0; i < 6; i++) {
-      const a = (i / 6) * Math.PI * 2 + 0.5;
-      const r = cfg.topR * 1.38;
-      const pt = makePine(0.75 + (i % 3) * 0.15, cfg.snowTrees);
-      pt.position.set(Math.cos(a) * r, 0.9, Math.sin(a) * r);
+    // Organic pine clusters tucked along the lower meadow shoulders
+    const pineCount = cfg.pineCount ?? 6;
+    for (let i = 0; i < pineCount; i++) {
+      const a = (i / pineCount) * Math.PI * 2 + cfg.seed * 0.7;
+      const r = cfg.topR * (1.28 + hash2(i, cfg.seed) * 0.32);
+      const pt = makePine(0.7 + hash2(i + 5, cfg.seed) * 0.42, cfg.snowTrees && i % 2 === 0);
+      pt.position.set(Math.cos(a) * r, 0.55, Math.sin(a) * r);
       g.add(pt);
     }
 
-    // Subtle warm night point-light on every peak landmark
-    const pl = new THREE.PointLight(cfg.nightGlow || 0xffd078, 0, 18);
-    pl.position.set(0, 1.2 + cfg.rockH + 2.5, 0);
+    // Warm night accent light on each peak
+    const pl = new THREE.PointLight(cfg.nightGlow || 0xffd078, 0, 20);
+    pl.position.set(0, cfg.rockH + 3.4, 0);
     g.add(pl);
     lampLights.push(pl);
 
-    const topY = 1.2 + cfg.rockH;
+    const topY = cfg.rockH + 1.0;
     scene.add(g);
     return { group: g, topY };
   }
@@ -519,11 +615,14 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     parent.add(f);
   }
 
-  // ---------- 6 Bespoke Mountain Peaks Around Lake Léman ----------
-  // 01: Circuit Chaos
+  // ---------- 6 Distinctly Sculpted Swiss Mountain Biomes Around Lake Léman ----------
+  // 01: Circuit Chaos — Dramatic Matterhorn-style curved granite horn + sharp ridge
   const mCircuit = buildMountainPeak({
-    pos: [-26, 15], topR: 4.5, rockH: 1.5, peakH: 9.0, peakR: 4.6,
-    peakOffset: [-3.8, -2.8], cragOffset: [-5.6, 1.6], nightGlow: 0xffd570,
+    pos: [-26, 15], topR: 4.5, rockH: 1.5, seed: 1.1, padRidges: 5, nightGlow: 0xffd570,
+    peaks: [
+      { offset: [-4.2, 0, -2.6], radius: 5.4, height: 11.2, ridges: 4, seed: 1.4, leanX: 1.6, leanZ: 0.7, snowLine: 0.56, rockColor: 0x677285 },
+      { offset: [-6.4, 0, 2.0], radius: 4.0, height: 6.4, ridges: 5, seed: 2.2, leanX: -0.6, snowLine: 0.68, rockColor: 0x768196 },
+    ],
   });
   {
     const g = mCircuit.group, y = mCircuit.topY;
@@ -553,10 +652,13 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     g.add(tram);
   }
 
-  // 02: LinguaTown
+  // 02: LinguaTown — Broad lush green terraced alpine hill (Gruyères / Lavaux feel) with soft twin summit behind
   const mLingua = buildMountainPeak({
-    pos: [-28, -14], topR: 5.0, rockH: 1.3, peakH: 9.8, peakR: 4.8,
-    peakOffset: [-4.2, -3.5], cragOffset: [2.8, -4.8], nightGlow: 0xffc978,
+    pos: [-28, -14], topR: 5.0, rockH: 1.3, seed: 2.3, padRidges: 7, meadowColor: 0x569b5a, pineCount: 8, nightGlow: 0xffc978,
+    peaks: [
+      { offset: [-4.8, 0, -4.0], radius: 6.6, height: 9.2, ridges: 6, seed: 3.1, taper: 0.72, snowLine: 0.68, grassColor: 0x529758, rockColor: 0x78858e },
+      { offset: [3.2, 0, -5.2], radius: 5.0, height: 6.2, ridges: 5, seed: 4.5, taper: 0.65, snowLine: 0.78, grassColor: 0x5aa05e, rockColor: 0x6f8278 },
+    ],
   });
   {
     const g = mLingua.group, y = mLingua.topY;
@@ -570,10 +672,14 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     addOutlined(g, new THREE.BoxGeometry(1.75, 0.24, 1.05), toonMat(0xe03a2b), { pos: [2.2, y + 1.35, 1.3], rot: [0.15, 0, 0] });
   }
 
-  // 03: Astro Hop Home
+  // 03: Astro Hop Home — Towering Jungfrau-style triple-ridge glaciated cathedral massif (tallest peak!)
   const mAstro = buildMountainPeak({
-    pos: [0, -29], topR: 4.8, rockH: 2.1, peakH: 11.4, peakR: 5.4,
-    peakOffset: [-3.8, -4.2], cragOffset: [4.6, -3.6], rockColor: 0x6f7a96, snowTrees: true, nightGlow: 0xa2b8ff,
+    pos: [0, -29], topR: 4.8, rockH: 2.1, seed: 3.7, padRidges: 6, rockColor: 0x65718f, snowTrees: true, pineCount: 7, nightGlow: 0xa2b8ff,
+    peaks: [
+      { offset: [-4.4, 0, -4.6], radius: 6.8, height: 14.2, ridges: 5, seed: 5.2, leanX: 1.1, snowLine: 0.44, rockColor: 0x5c6987, rockDark: 0x404c68 },
+      { offset: [4.8, 0, -4.2], radius: 5.8, height: 11.4, ridges: 4, seed: 6.1, leanX: -0.9, snowLine: 0.48, rockColor: 0x687694 },
+      { offset: [0.2, 0, -6.5], radius: 6.0, height: 12.6, ridges: 6, seed: 7.4, snowLine: 0.42, rockColor: 0x616e8a },
+    ],
   });
   {
     const g = mAstro.group, y = mAstro.topY;
@@ -595,10 +701,13 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     });
   }
 
-  // 04: Cell Voyager
+  // 04: Cell Voyager — Angular ice-slate glacier spire with cool teal-blue alpine rock
   const mCell = buildMountainPeak({
-    pos: [28, -14], topR: 4.6, rockH: 1.8, peakH: 10.0, peakR: 4.8,
-    peakOffset: [4.0, -3.4], cragOffset: [-3.6, -4.4], rockColor: 0x6e8599, snowTrees: true, nightGlow: 0x5df2b0,
+    pos: [28, -14], topR: 4.6, rockH: 1.8, seed: 4.9, padRidges: 5, rockColor: 0x5d7a8e, snowTrees: true, nightGlow: 0x5df2b0,
+    peaks: [
+      { offset: [4.4, 0, -3.6], radius: 5.2, height: 11.8, ridges: 3, seed: 8.3, leanX: -1.4, leanZ: 0.6, snowLine: 0.48, rockColor: 0x547285, rockDark: 0x3b5669 },
+      { offset: [-3.8, 0, -4.8], radius: 4.8, height: 8.4, ridges: 4, seed: 9.1, leanX: 0.8, snowLine: 0.54, rockColor: 0x628094 },
+    ],
   });
   {
     const g = mCell.group, y = mCell.topY;
@@ -622,10 +731,13 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     });
   }
 
-  // 05: Beaker Rush
+  // 05: Beaker Rush — Warm limestone alpine pass cradled between asymmetrical forested shoulders
   const mBeaker = buildMountainPeak({
-    pos: [26, 15], topR: 4.6, rockH: 1.5, peakH: 9.2, peakR: 4.6,
-    peakOffset: [3.8, -2.5], cragOffset: [5.0, 1.8], nightGlow: 0xffa65c,
+    pos: [26, 15], topR: 4.6, rockH: 1.5, seed: 6.2, padRidges: 6, rockColor: 0x8a8278, pineCount: 8, nightGlow: 0xffa65c,
+    peaks: [
+      { offset: [4.4, 0, -2.8], radius: 6.0, height: 9.6, ridges: 5, seed: 10.4, leanZ: -0.9, snowLine: 0.62, rockColor: 0x877e74, rockDark: 0x625a52 },
+      { offset: [5.4, 0, 2.6], radius: 4.6, height: 6.8, ridges: 6, seed: 11.2, taper: 0.76, snowLine: 0.74, rockColor: 0x7d766d },
+    ],
   });
   {
     const g = mBeaker.group, y = mBeaker.topY;
@@ -648,10 +760,13 @@ window.createAlpineWorld = function createAlpineWorld(canvas, stops, callbacks) 
     });
   }
 
-  // 06: Basecamp Geneva (Vision, NASA Space Apps 2026 & Founders)
+  // 06: Basecamp Geneva — Scenic rocky alpine Belvédère overlook sloping toward the Jetée promenade
   const mBase = buildMountainPeak({
-    pos: [0, 28], topR: 5.0, rockH: 1.6, peakH: 9.0, peakR: 4.8,
-    peakOffset: [4.2, 3.4], cragOffset: [-4.4, 3.0], nightGlow: 0xffd680,
+    pos: [0, 28], topR: 5.0, rockH: 1.6, seed: 7.8, padRidges: 7, meadowColor: 0x4f9458, pineCount: 8, nightGlow: 0xffd680,
+    peaks: [
+      { offset: [4.8, 0, 3.8], radius: 5.8, height: 8.8, ridges: 5, seed: 12.6, leanX: -0.7, snowLine: 0.62, rockColor: 0x707c8f },
+      { offset: [-4.8, 0, 3.6], radius: 4.8, height: 6.4, ridges: 6, seed: 13.4, taper: 0.72, snowLine: 0.72, rockColor: 0x788496 },
+    ],
   });
   {
     const g = mBase.group, y = mBase.topY;

@@ -32,14 +32,13 @@ const STOPS = [
     camLook: [-23.5, 6.2, 15],
     label: { en: 'Circuit Chaos', fr: 'Circuit Chaos' },
     badge: { en: 'Physics · Ages 7–11', fr: 'Physique · 7–11 ans' },
-    curric: 'IB PYP · SWISS PER · UK KS2 · CAMBRIDGE',
-    desc: {
-      en: 'Wire real circuits on an interactive pegboard powered by an actual nodal physics solver, complete with short-circuit breakers, blown bulbs, and IEC schematics.',
-      fr: 'Câblez de vrais circuits sur un plateau doté d’un véritable moteur physique : courts-circuits, ampoules grillées et schémas IEC.'
+    pitch: {
+      en: '<strong>Real electricity. Zero danger.</strong> Wire live circuits, trip real breakers, and watch physics respond the way it actually works.',
+      fr: '<strong>Vraie électricité. Zéro danger.</strong> Câblez des circuits en direct, déclenchez les disjoncteurs et observez la vraie physique.'
     },
-    adapt: {
-      en: 'Tailor to your Year 4–6 / 5P–8P objectives, local Geneva scenes, and 1-click teacher curriculum view.',
-      fr: 'Adaptable à vos séquences 5P–8P / KS2, scénarios genevois et tableau enseignant en un clic.'
+    foot: {
+      en: 'Tailored to your syllabus · IB PYP · Swiss PER · UK KS2',
+      fr: 'Adaptable à votre programme · IB PYP · PER · UK KS2'
     },
   },
   {
@@ -56,14 +55,13 @@ const STOPS = [
     camLook: [-26, 6.0, -14],
     label: { en: 'LinguaTown', fr: 'LinguaTown' },
     badge: { en: 'Languages · Ages 6–12', fr: 'Langues · 6–12 ans' },
-    curric: 'GENEVA FLE · DELF PRIM · IB PYP · UK MFL',
-    desc: {
-      en: 'Explore a 3D Swiss village and complete everyday errands in French or English with gentle in-character recasting, built for tablet tap mode and live AI voice.',
-      fr: 'Explorez un village suisse en 3D et réalisez des missions en français ou anglais avec reformulation bienveillante, en mode tactile ou vocal IA.'
+    pitch: {
+      en: '<strong>A village that speaks back.</strong> Walk a 3D Swiss square, talk to locals by voice or tap, and learn a language by living in it.',
+      fr: '<strong>Un village qui vous répond.</strong> Parcourez la place en 3D, parlez aux habitants à la voix ou au toucher, et vivez la langue.'
     },
-    adapt: {
-      en: 'Plug in your class vocabulary lists, CEFR A1.1–A2 units, or add German immersion quests.',
-      fr: 'Intégrez vos listes de vocabulaire, niveaux CECR A1.1–A2 ou des quêtes en allemand.'
+    foot: {
+      en: 'Custom vocabulary & levels · Geneva FLE · DELF Prim · IB PYP',
+      fr: 'Vocabulaire sur mesure · FLE Genève · DELF Prim · IB PYP'
     },
   },
   {
@@ -79,15 +77,14 @@ const STOPS = [
     camPos: [14, 18.5, -11],
     camLook: [-1.5, 7.6, -29],
     label: { en: 'Astro Hop Home', fr: 'Astro Hop Home' },
-    badge: { en: 'Math · Ages 7–11', fr: 'Maths · 7–11 ans' },
-    curric: 'IB PYP · UK KS2 · SWISS PER',
-    desc: {
-      en: 'Leap across floating twilight planets to master fractions, decimals, and percentages, with built-in Teacher Settings mapped directly to curriculum objectives.',
-      fr: 'Sautez d’île en île spatiale pour maîtriser fractions, décimaux et pourcentages, avec réglages enseignant intégrés.'
+    badge: { en: 'Mathematics · Ages 7–11', fr: 'Mathématiques · 7–11 ans' },
+    pitch: {
+      en: '<strong>Numbers, lifted off the page.</strong> Leap across twilight worlds to turn fractions, decimals, and percentages into instinct.',
+      fr: '<strong>Les nombres prennent vie.</strong> Sautez de monde en monde pour transformer fractions, décimaux et pourcentages en réflexe.'
     },
-    adapt: {
-      en: 'Lock weekly math topics or calibrate generators to Singapore Math and Swiss PER benchmarks.',
-      fr: 'Verrouillez les chapitres par semaine ou alignez les exercices sur le PER et la méthode de Singapour.'
+    foot: {
+      en: 'Built-in Teacher Settings · IB PYP · UK KS2 · Swiss PER',
+      fr: 'Réglages enseignant intégrés · IB PYP · UK KS2 · PER'
     },
   },
   {
@@ -104,14 +101,13 @@ const STOPS = [
     camLook: [26, 6.4, -14],
     label: { en: 'Cell Voyager', fr: 'Cell Voyager' },
     badge: { en: 'Biology · Ages 11–14', fr: 'Biologie · 11–14 ans' },
-    curric: 'IB MYP · UK KS3 · SWISS PER',
-    desc: {
-      en: 'Pilot a tiny nanobot inside a 3D microscope world to assemble animal and plant cells, diagnose specialised cells, and scale from cell to organism.',
-      fr: 'Pilotez un nanobot dans un microscope 3D : organites animaux et végétaux, cellules spécialisées et organisation cellule vers organisme.'
+    pitch: {
+      en: '<strong>Shrink down to ten microns.</strong> Pilot a nanobot inside living cells and discover how life builds itself from the inside out.',
+      fr: '<strong>Plongez à dix microns.</strong> Pilotez un nanobot au cœur des cellules vivantes et découvrez comment la vie s’organise.'
     },
-    adapt: {
-      en: 'Vetted with medical rigor and extendable to human organ systems or IGCSE biology modules.',
-      fr: 'Validé avec rigueur médicale et extensible aux systèmes humains ou modules IB MYP / IGCSE.'
+    foot: {
+      en: 'Medically vetted accuracy · IB MYP · UK KS3 · Swiss PER',
+      fr: 'Rigueur scientifique médicale · IB MYP · UK KS3 · PER'
     },
   },
   {
@@ -128,14 +124,13 @@ const STOPS = [
     camLook: [23.5, 6.2, 15],
     label: { en: 'Beaker Rush', fr: 'Beaker Rush' },
     badge: { en: 'Chemistry · Ages 11–16', fr: 'Chimie · 11–16 ans' },
-    curric: 'IB MYP · IGCSE',
-    desc: {
-      en: 'Run an alpine village chemistry stall preparing for August 1st, tackling bonding, pH, equation balancing, and reaction rates under pressure.',
-      fr: 'Tenez un atelier de chimie alpin pour le 1er août : liaisons chimiques, pH, équilibrage d’équations et cinétique avec feedback immédiat.'
+    pitch: {
+      en: '<strong>Chemistry, served warm.</strong> Balance equations, test pH, and master molecular bonds in a lantern-lit Swiss village.',
+      fr: '<strong>La chimie, vivante et tactile.</strong> Équilibrez des équations, testez le pH et maîtrisez les liaisons dans un village alpin.'
     },
-    adapt: {
-      en: 'Includes Core (11–13) and Extended (14–16) levels ready to match your school’s exact lab units.',
-      fr: 'Inclut les niveaux Core (11–13 ans) et Extended (14–16 ans), ajustables à vos chapitres de chimie.'
+    foot: {
+      en: 'Core & Extended levels · IB MYP · IGCSE',
+      fr: 'Niveaux Core & Extended · IB MYP · IGCSE'
     },
   },
   {
@@ -266,23 +261,29 @@ function isLocalHost() {
   return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
 }
 
+const LOCAL_BRIDGE = 'http://127.0.0.1:8090';
+
 async function ensureLinguaBrain() {
-  if (!isLocalHost()) return false;
+  const apiBase = isLocalHost() ? '' : LOCAL_BRIDGE;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), isLocalHost() ? 16000 : 1800);
   try {
-    const res = await fetch('/api/linguatown/start', { method: 'POST' });
+    const res = await fetch(`${apiBase}/api/linguatown/start`, { method: 'POST', signal: ctrl.signal });
+    clearTimeout(timer);
     if (!res.ok) return false;
     const data = await res.json();
     brainOnline = Boolean(data && data.running);
     return brainOnline;
   } catch {
+    clearTimeout(timer);
     return false;
   }
 }
 
 function stopLinguaBrain() {
-  if (!isLocalHost()) return;
+  const apiBase = isLocalHost() ? '' : LOCAL_BRIDGE;
   brainOnline = false;
-  fetch('/api/linguatown/stop', { method: 'POST', keepalive: true }).catch(() => {});
+  fetch(`${apiBase}/api/linguatown/stop`, { method: 'POST', keepalive: true }).catch(() => {});
 }
 
 function buildPins() {
@@ -339,21 +340,15 @@ function renderCard() {
       <article class="story-card">
         <div class="card-media" id="cardMediaLaunch" role="button" tabindex="0">
           <img src="${s.thumb}" alt="${s.title}" />
-          <span class="card-badge">${s.badge[lang]}</span>
           <span class="card-play-overlay" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </span>
         </div>
         <div class="card-body">
-          <div class="card-head-row">
-            <h2 class="card-title">${s.title}</h2>
-          </div>
-          <p class="card-desc">${s.desc[lang]}</p>
-          <div class="card-adapt">
-            <strong>${t.adapt_lbl}</strong>
-            ${s.adapt[lang]}
-          </div>
-          <div class="card-curric">${s.curric}</div>
+          <span class="card-eyebrow">${s.badge[lang]}</span>
+          <h2 class="card-title">${s.title}</h2>
+          <p class="card-pitch">${s.pitch[lang]}</p>
+          <div class="card-foot-note">${s.foot[lang]}</div>
           <div class="card-actions">
             <button type="button" class="action-btn primary" id="cardPlayBtn">${t.play_live}</button>
             <button type="button" class="action-btn secondary" id="cardNextBtn">${t.next_peak}</button>
@@ -367,19 +362,16 @@ function renderCard() {
     return;
   }
 
-  // Basecamp Geneva compact mountain card (opens full About Us page via "Step inside")
+  // Basecamp Geneva compact mountain card (Apple-clean style, opens full About Us page)
   slot.innerHTML = `
     <article class="story-card">
       <div class="card-media" id="basePhotoLaunch" role="button" tabindex="0">
         <img src="${SITE_CONFIG.teamPhoto}" alt="João and Thea in the Swiss Alps" style="object-position: center 22%;" />
-        <span class="card-badge">${t.base_kicker}</span>
       </div>
       <div class="card-body">
-        <div class="card-head-row">
-          <h2 class="card-title">${t.base_title}</h2>
-          <span class="card-sub">GENEVA, CH</span>
-        </div>
-        <p class="card-desc">${t.base_teaser}</p>
+        <span class="card-eyebrow">${t.base_kicker}</span>
+        <h2 class="card-title">${t.base_title}</h2>
+        <p class="card-pitch">${t.base_teaser}</p>
         <div class="card-actions">
           <button type="button" class="action-btn primary" id="openBasecampBtn">${t.step_inside}</button>
         </div>
@@ -545,7 +537,8 @@ async function openGameModal(stop) {
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
 
-  if (stop.id === 'linguatown' && isLocalHost()) {
+  let launchUrl = stop.url;
+  if (stop.id === 'linguatown') {
     dot.classList.remove('live');
     titleEl.textContent = `${stop.title} · ${I18N[lang].voice_boot}`;
     await ensureLinguaBrain();
@@ -553,7 +546,9 @@ async function openGameModal(stop) {
     if (brainOnline) {
       dot.classList.add('live');
       titleEl.textContent = `${stop.title} · ${I18N[lang].voice_on}`;
+      launchUrl = `${stop.url}?brain=${encodeURIComponent('ws://127.0.0.1:8765')}`;
     } else {
+      dot.classList.add('live');
       titleEl.textContent = stop.title;
     }
   } else {
@@ -561,7 +556,8 @@ async function openGameModal(stop) {
     titleEl.textContent = stop.title;
   }
 
-  frame.src = stop.url;
+  document.getElementById('gmNewTab').href = launchUrl;
+  frame.src = launchUrl;
 }
 
 function closeGameModal() {
